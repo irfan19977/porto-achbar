@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Hubungi saya untuk proyek video editing, desain grafis, dan kolaborasi konten kreatif.">
+  <title>Contact — W. Dwi Achbar Prastya</title>
+  <link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/portrait.png" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/about.css">
+  <link rel="stylesheet" href="css/contact.css">
+  <link rel="stylesheet" href="css/page-hero.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/contact.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</head>
+<body class="about-page contact-page">
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><strong>W. Dwi <span>Achbar Prastya</span></strong><small>Video Editor & Content Creator</small></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><img src="assets/list.svg" alt="" width="28" height="28"></button>
+    <nav id="navigation" aria-label="Navigasi utama"><a href="index.html">Home</a><a href="about.html">About</a><a href="projects.html">Projects</a><a href="skills.html">Skills</a><a class="active" href="contact.html" aria-current="page">Contact</a><a class="hire-button" href="#message-form">Hire Me <img class="icon" src="assets/arrow-right.svg" alt=""></a></nav>
+  </header>
+  <main id="main">
+    <section class="hero about-hero contact-hero" aria-labelledby="contact-page-title">
+      <div class="hero-backdrop" aria-hidden="true">CONTACT</div>
+      <div class="portrait-halo" aria-hidden="true"></div>
+      <div class="portrait-wrap"><img class="portrait" src="assets/portrait.png" alt="Potret kreator" width="900" height="1520" fetchpriority="high"></div>
+      <div class="hero-copy"><p class="handwritten">Let’s</p><h1 id="contact-page-title">CONTACT</h1><p class="intro">Punya ide, proyek, atau ingin berkolaborasi dalam pembuatan konten kreatif? Jangan ragu untuk menghubungi saya.</p><a class="availability" href="#message-form"><span class="play" aria-hidden="true">▸</span>Terhubung Sekarang</a></div>
+      <div class="contact-hero-visual"><img src="assets/camera.jpg" alt="Kamera untuk produksi konten kreatif" width="900" height="600"><span><img src="assets/film-slate.svg" alt="">LET’S CREATE<br> SOMETHING GREAT.</span></div>
+    </section>
+
+    <section class="contact-main" aria-label="Kirim pesan dan informasi kontak">
+      <div class="message-column"><h2 class="bar-title">Kirim Pesan</h2><p class="contact-lead">Isi formulir di bawah ini, saya akan membalas pesan Anda secepatnya.</p>
+        <form id="message-form" novalidate>
+          <div class="form-pair">
+            <div class="form-field"><label for="full-name">Nama Lengkap <span aria-hidden="true">*</span></label><div class="input-wrap"><img src="assets/user.svg" alt=""><input id="full-name" name="name" autocomplete="name" placeholder="Nama Anda" required maxlength="100" aria-describedby="name-error"></div><p class="field-error" id="name-error"></p></div>
+            <div class="form-field"><label for="email">Email <span aria-hidden="true">*</span></label><div class="input-wrap"><img src="assets/envelope.svg" alt=""><input id="email" name="email" type="email" autocomplete="email" placeholder="nama@email.com" required maxlength="200" aria-describedby="email-error"></div><p class="field-error" id="email-error"></p></div>
+          </div>
+          <div class="form-field"><label for="phone">Nomor WhatsApp <span class="optional">(Opsional)</span></label><div class="input-wrap"><img src="assets/phone.svg" alt=""><input id="phone" name="phone" type="tel" autocomplete="tel" placeholder="+62" maxlength="30" aria-describedby="phone-error"></div><p class="field-error" id="phone-error"></p></div>
+          <div class="form-field"><label for="subject">Subjek / Keperluan <span aria-hidden="true">*</span></label><div class="input-wrap select-wrap"><img src="assets/pencil-simple.svg" alt=""><select id="subject" name="subject" required aria-describedby="subject-error"><option value="">Pilih keperluan Anda</option><option>Video Editing</option><option>Desain Grafis</option><option>Content Creation</option><option>Kolaborasi Proyek</option><option>Keperluan Lainnya</option></select><img class="select-caret" src="assets/caret-down.svg" alt=""></div><p class="field-error" id="subject-error"></p></div>
+          <div class="form-field"><label for="message">Pesan <span aria-hidden="true">*</span></label><div class="input-wrap textarea-wrap"><img src="assets/chat-circle.svg" alt=""><textarea id="message" name="message" placeholder="Ceritakan ide atau kebutuhan proyek Anda…" rows="6" required maxlength="5000" aria-describedby="message-error"></textarea></div><p class="field-error" id="message-error"></p></div>
+          <p class="form-help">Tombol ini membuka aplikasi email Anda dengan pesan yang sudah terisi.</p>
+          <button class="send-button" type="submit"><img src="assets/paper-plane.svg" alt="">Kirim Pesan<img src="assets/arrow-right.svg" alt=""></button>
+          <p class="form-status" role="status" aria-live="polite"></p>
+          <a class="email-fallback" href="mailto:irfanadiprasetyo27@gmail.com" hidden>Buka email langsung: irfanadiprasetyo27@gmail.com</a>
+        </form>
+      </div>
+
+      <aside class="contact-sidebar">
+        <section class="contact-info"><h2 class="bar-title">Informasi Kontak</h2><address><a href="mailto:irfanadiprasetyo27@gmail.com"><span class="contact-symbol"><img src="assets/envelope.svg" alt=""></span><span><strong>Email</strong>irfanadiprasetyo27@gmail.com</span></a><a href="https://wa.me/6281234567890" target="_blank" rel="noopener noreferrer"><span class="contact-symbol"><img src="assets/whatsapp-logo.svg" alt=""></span><span><strong>WhatsApp</strong>+62 812 3456 7890</span></a><a href="https://irfan-adi-prastyo.vercel.app" target="_blank" rel="noopener noreferrer"><span class="contact-symbol"><img src="assets/globe.svg" alt=""></span><span><strong>Website</strong>irfan-adi-prastyo.vercel.app</span></a><a href="https://www.google.com/maps/search/?api=1&query=Malang%2C+Jawa+Timur" target="_blank" rel="noopener noreferrer"><span class="contact-symbol"><img src="assets/map-pin.svg" alt=""></span><span><strong>Domisili</strong>Malang, Jawa Timur</span></a></address></section>
+        <section class="availability-section"><h2 class="bar-title">Ketersediaan</h2><div class="availability-card"><img src="assets/calendar-blank.svg" alt=""><div><h3>Terbuka untuk Proyek</h3><p>Saya saat ini tersedia untuk kerja sama project freelance, kolaborasi konten, maupun kebutuhan editing dan desain.</p></div><span class="available-badge"><i aria-hidden="true"></i>Available</span></div></section>
+        <section class="contact-social-section"><h2 class="bar-title">Temukan Saya di Media Sosial</h2><div class="contact-socials"><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer"><img src="assets/youtube-logo.svg" alt="">YouTube</a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer"><img src="assets/instagram-logo.svg" alt="">Instagram</a><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer"><img src="assets/tiktok-logo.svg" alt="">TikTok</a><a href="https://www.linkedin.com/" target="_blank" rel="noopener noreferrer"><img src="assets/linkedin-logo.svg" alt="">LinkedIn</a></div></section>
+      </aside>
+    </section>
+
+    <section class="location-section" aria-labelledby="location-title"><div class="location-card"><div class="location-copy"><h2 class="bar-title" id="location-title">Lokasi</h2><p>Saya berdomisili di Malang, Jawa Timur. Terbuka untuk meeting online maupun offline sesuai kebutuhan proyek.</p><a class="map-button" href="https://www.google.com/maps/search/?api=1&query=Malang%2C+Jawa+Timur" target="_blank" rel="noopener noreferrer"><img src="assets/map-pin.svg" alt="">Lihat di Google Maps<img src="assets/arrow-right.svg" alt=""></a></div><a class="location-map" href="https://www.google.com/maps/search/?api=1&query=Malang%2C+Jawa+Timur" target="_blank" rel="noopener noreferrer" aria-label="Buka lokasi Malang, Jawa Timur di Google Maps"><iframe title="Peta lokasi Malang, Jawa Timur" src="https://maps.google.com/maps?q=Malang%2C%20Jawa%20Timur&z=12&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" tabindex="-1"></iframe><span class="map-marker"><img src="assets/map-pin.svg" alt=""><strong>Malang,<br>Jawa Timur</strong></span></a></div></section>
+    <section class="collaboration-section"><div class="collaboration-card"><span class="collaboration-icon"><img src="assets/handshake.svg" alt=""></span><div><h2>Yuk, Kolaborasi!</h2><p>Mari wujudkan ide kreatifmu menjadi konten yang menarik, profesional, dan berdampak.</p></div><a class="hire-button" href="#message-form"><img class="icon" src="assets/paper-plane.svg" alt="">Hubungi Sekarang<img class="icon" src="assets/arrow-right.svg" alt=""></a></div></section>
+  </main>
+</body>
+</html>

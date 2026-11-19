@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="Portofolio proyek W. Dwi Achbar Prastya: video editing, desain grafis, content creation, dan multimedia.">
+  <title>Projects — W. Dwi Achbar Prastya</title>
+  <link rel="preload" href="assets/condensed.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="assets/portrait.png" as="image">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/projects.css">
+  <link rel="stylesheet" href="css/page-hero.css">
+  <link rel="stylesheet" href="css/motion.css">
+  <script src="js/script.js" defer></script>
+  <script src="js/projects.js" defer></script>
+  <script src="js/motion.js" defer></script>
+</head>
+<body class="projects-page">
+  <a class="skip-link" href="#main">Langsung ke konten</a>
+  <header class="site-header">
+    <a class="brand" href="index.html"><strong>W. Dwi <span>Achbar Prastya</span></strong><small>Video Editor & Content Creator</small></a>
+    <button class="menu-toggle" aria-label="Open navigation" aria-expanded="false" aria-controls="navigation"><img src="assets/list.svg" alt="" width="28" height="28"></button>
+    <nav id="navigation" aria-label="Navigasi utama"><a href="index.html">Home</a><a href="about.html">About</a><a class="active" href="projects.html" aria-current="page">Projects</a><a href="skills.html">Skills</a><a href="contact.html">Contact</a><a class="hire-button" href="contact.html#message-form">Hire Me <img class="icon" src="assets/arrow-right.svg" alt=""></a></nav>
+  </header>
+  <main id="main">
+    <section class="hero projects-hero" aria-labelledby="projects-page-title">
+      <div class="hero-backdrop" aria-hidden="true">PROJECTS</div>
+      <div class="project-halo" aria-hidden="true"></div>
+      <div class="portrait-wrap"><img class="portrait" src="assets/portrait.png" alt="Potret kreator" width="900" height="1520" fetchpriority="high"></div>
+      <div class="hero-copy"><p class="handwritten">My</p><h1 id="projects-page-title">PROJECTS</h1><p class="intro">Berikut adalah beberapa proyek yang pernah saya kerjakan dalam bidang video editing, desain grafis, dan pembuatan konten digital.</p><a class="availability" href="#portfolio"><span class="play" aria-hidden="true">▸</span>Lihat Semua Projek</a></div>
+      <!-- Statistik contoh mengikuti referensi; sesuaikan dengan data pribadi. -->
+      <dl class="project-stats"><div><span class="stat-icon"><img src="assets/play.svg" alt=""></span><dt>10+</dt><dd>Total Project</dd></div><div><span class="stat-icon"><img src="assets/star.svg" alt=""></span><dt>3+</dt><dd>Tahun Pengalaman</dd></div><div><span class="stat-icon"><img src="assets/users.svg" alt=""></span><dt>100%</dt><dd>Kreativitas</dd></div></dl>
+    </section>
+
+    <section class="portfolio-section" id="portfolio" aria-label="Daftar proyek">
+      <div class="project-filters" role="group" aria-label="Filter kategori proyek">
+        <button class="filter-button selected" data-filter="all" aria-pressed="true"><img src="assets/squares-four.svg" alt="">Semua</button>
+        <button class="filter-button" data-filter="video" aria-pressed="false"><img src="assets/film-slate.svg" alt="">Video Editing</button>
+        <button class="filter-button" data-filter="design" aria-pressed="false"><img src="assets/pen-nib.svg" alt="">Desain Grafis</button>
+        <button class="filter-button" data-filter="content" aria-pressed="false"><img src="assets/camera.svg" alt="">Content Creator</button>
+        <button class="filter-button" data-filter="multimedia" aria-pressed="false"><img src="assets/image.svg" alt="">Multimedia</button>
+      </div>
+      <p class="filter-status" role="status" aria-live="polite">Menampilkan 6 proyek</p>
+      <div class="portfolio-grid">
+        <article class="portfolio-card" data-category="video" data-key="school"><button class="portfolio-image" data-detail="school" aria-label="Lihat detail Video Profile Sekolah"><img src="assets/editing.jpg" alt="Workspace editing video dengan monitor dan timeline" width="1000" height="667" loading="lazy"><span class="category-badge">Video Editing</span><span class="video-play"><img src="assets/play.svg" alt=""></span></button><div class="portfolio-body"><h2>Video Profile Sekolah</h2><p>Video profil sekolah dengan konsep modern dan informatif untuk kebutuhan promosi.</p><div class="portfolio-meta"><span><img src="assets/calendar-blank.svg" alt="">Nov 2024</span><button data-detail="school">Lihat Detail <img src="assets/arrow-right.svg" alt=""></button></div></div></article>
+        <article class="portfolio-card" data-category="design" data-key="instagram"><button class="portfolio-image" data-detail="instagram" aria-label="Lihat detail Desain Feed Instagram"><img src="assets/creative.jpg" alt="Peralatan seni dan desain dengan susunan warna kreatif" width="900" height="600" loading="lazy"><span class="category-badge">Desain Grafis</span></button><div class="portfolio-body"><h2>Desain Feed Instagram</h2><p>Desain feed Instagram dengan tema modern dan menarik.</p><div class="portfolio-meta"><span><img src="assets/calendar-blank.svg" alt="">2024</span><button data-detail="instagram">Lihat Detail <img src="assets/arrow-right.svg" alt=""></button></div></div></article>
+        <article class="portfolio-card" data-category="content" data-key="social"><button class="portfolio-image" data-detail="social" aria-label="Lihat detail Konten Kreatif Media Sosial"><img src="assets/camera.jpg" alt="Kamera profesional untuk produksi konten" width="900" height="600" loading="lazy"><span class="category-badge">Content Creator</span></button><div class="portfolio-body"><h2>Konten Kreatif Media Sosial</h2><p>Produksi konten kreatif untuk media sosial seperti TikTok dan YouTube.</p><div class="portfolio-meta"><span><img src="assets/calendar-blank.svg" alt="">2024</span><button data-detail="social">Lihat Detail <img src="assets/arrow-right.svg" alt=""></button></div></div></article>
+        <article class="portfolio-card" data-category="design" data-key="packaging"><button class="portfolio-image" data-detail="packaging" aria-label="Lihat detail Desain Kemasan Produk"><img src="assets/coffee.jpg" alt="Biji kopi sebagai inspirasi identitas produk kopi" width="900" height="600" loading="lazy"><span class="category-badge">Grafis & Branding</span></button><div class="portfolio-body"><h2>Desain Kemasan Produk</h2><p>Desain kemasan produk yang menarik dan profesional.</p><div class="portfolio-meta"><span><img src="assets/calendar-blank.svg" alt="">2024</span><button data-detail="packaging">Lihat Detail <img src="assets/arrow-right.svg" alt=""></button></div></div></article>
+        <article class="portfolio-card" data-category="content" data-key="script"><button class="portfolio-image" data-detail="script" aria-label="Lihat detail Penulisan Naskah Konten"><img src="assets/writing.jpg" alt="Menulis konsep dan naskah dalam buku catatan" width="900" height="600" loading="lazy"><span class="category-badge">Script Writing</span></button><div class="portfolio-body"><h2>Penulisan Naskah Konten</h2><p>Penulisan naskah untuk konten video agar lebih terstruktur dan menarik.</p><div class="portfolio-meta"><span><img src="assets/calendar-blank.svg" alt="">2024</span><button data-detail="script">Lihat Detail <img src="assets/arrow-right.svg" alt=""></button></div></div></article>
+        <article class="portfolio-card" data-category="multimedia video" data-key="event"><button class="portfolio-image" data-detail="event" aria-label="Lihat detail Editing Video Event"><img src="assets/editing.jpg" alt="Proses pascaproduksi dan editing video acara" width="1000" height="667" loading="lazy"><span class="category-badge">Multimedia</span><span class="video-play"><img src="assets/play.svg" alt=""></span></button><div class="portfolio-body"><h2>Editing Video Event</h2><p>Editing video dokumentasi acara dengan hasil yang dinamis.</p><div class="portfolio-meta"><span><img src="assets/calendar-blank.svg" alt="">2024</span><button data-detail="event">Lihat Detail <img src="assets/arrow-right.svg" alt=""></button></div></div></article>
+      </div>
+    </section>
+
+    <section class="featured-project" aria-labelledby="featured-title"><div class="featured-copy"><span class="category-badge">Proyek Unggulan</span><h2 id="featured-title">Video Profile Sekolah</h2><p>Video profil sekolah dengan konsep modern untuk meningkatkan citra dan menarik calon siswa baru.</p><ul><li><img src="assets/check-circle.svg" alt="">Video Editing dengan CapCut</li><li><img src="assets/check-circle.svg" alt="">Desain Grafis dengan Canva</li><li><img src="assets/check-circle.svg" alt="">Durasi: 2–3 Menit</li></ul><div class="featured-actions"><button class="hire-button" data-detail="school" data-preview="true"><img class="icon" src="assets/play.svg" alt="">Tonton Video</button><button class="outline-button" data-detail="school">Lihat Detail <img class="icon" src="assets/arrow-right.svg" alt=""></button></div></div><div class="featured-image"><img src="assets/editing.jpg" alt="Studio editing untuk proyek video profil sekolah" width="1000" height="667" loading="lazy"><span class="featured-play" aria-hidden="true"><img src="assets/film-slate.svg" alt=""></span></div></section>
+
+    <footer class="projects-footer"><div><h2>Punya Proyek?</h2><p>Mari bekerja sama dan wujudkan ide kreatif Anda!</p></div><a class="hire-button" href="index.html#contact"><img class="icon" src="assets/envelope.svg" alt="">Hubungi Saya <img class="icon" src="assets/arrow-right.svg" alt=""></a><div class="social-links" aria-label="Platform konten"><a href="https://www.youtube.com/" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img src="assets/youtube-logo.svg" alt=""></a><a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><img src="assets/instagram-logo.svg" alt=""></a><a href="https://www.tiktok.com/" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><img src="assets/tiktok-logo.svg" alt=""></a><a href="https://x.com/" target="_blank" rel="noopener noreferrer" aria-label="X"><img src="assets/x-logo.svg" alt=""></a></div></footer>
+  </main>
+  <dialog class="project-dialog" aria-labelledby="dialog-title"><button class="dialog-close" aria-label="Tutup detail proyek"><img class="icon" src="assets/x.svg" alt=""></button><img id="dialog-image" src="assets/editing.jpg" alt=""><div class="dialog-body"><p class="dialog-category"></p><h2 id="dialog-title"></h2><p class="dialog-description"></p><p class="video-notice" hidden>Video proyek belum ditambahkan. Pratinjau saat ini menggunakan foto ilustrasi.</p><div class="dialog-tags"></div><a class="hire-button" href="index.html#contact">Hubungi Saya <img class="icon" src="assets/arrow-right.svg" alt=""></a></div></dialog>
+</body>
+</html>
