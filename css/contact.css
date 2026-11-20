@@ -49,7 +49,7 @@
 .available-badge i{height:6px;width:6px;background:#91be7c;border-radius:50%}
 .contact-social-section{border-top:1px solid #4e252c;margin-top:16px;padding-top:15px}
 .contact-social-section .bar-title{font-size:24px}
-.contact-socials{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.contact-socials{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .contact-socials a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;min-height:85px;border:1px solid #665058;border-radius:12px;background:#0c090a;font-size:13px}
 .contact-socials img{width:33px;height:33px;filter:invert(1)}
 .location-section{padding:28px 3% 0;background:radial-gradient(ellipse at 100% 0,#5b0a1466,transparent 50%)}

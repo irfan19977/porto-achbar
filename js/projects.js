@@ -1,10 +1,11 @@
 const portfolioItems = {
-  school: {title:'Video Profile Sekolah',category:'Video Editing / November 2024',image:'assets/editing.jpg',description:'Konsep video profil sekolah untuk memperkenalkan lingkungan belajar, fasilitas, dan kegiatan siswa. Alur disusun dari pengenalan, keunggulan sekolah, hingga penutup promosi yang informatif.',tags:['CapCut','Canva','Durasi 2–3 menit','Contoh proyek'],video:true},
-  instagram: {title:'Desain Feed Instagram',category:'Desain Grafis / 2024',image:'assets/creative.jpg',description:'Konsep visual feed Instagram dengan tata letak, palet warna, dan tipografi yang konsisten. Materi dirancang agar pesan mudah dipahami sekaligus memperkuat identitas visual akun.',tags:['Canva','Social media design','Contoh proyek']},
-  social: {title:'Konten Kreatif Media Sosial',category:'Content Creator / 2024',image:'assets/camera.jpg',description:'Konsep produksi konten untuk TikTok dan YouTube, mulai dari riset ide, penyusunan alur, pengambilan gambar, hingga editing yang disesuaikan dengan karakter masing-masing platform.',tags:['Content planning','Produksi video','Media sosial','Contoh proyek'],video:true},
-  packaging: {title:'Desain Kemasan Produk',category:'Grafis & Branding / 2024',image:'assets/coffee.jpg',description:'Konsep identitas dan kemasan produk kopi dengan fokus pada hierarki informasi, karakter merek, dan daya tarik visual. Foto yang ditampilkan merupakan ilustrasi tema produk.',tags:['Branding','Packaging design','Canva','Contoh proyek']},
-  script: {title:'Penulisan Naskah Konten',category:'Script Writing / 2024',image:'assets/writing.jpg',description:'Konsep naskah video yang menghubungkan pembuka, pesan utama, dan ajakan bertindak. Struktur dirancang agar konten lebih terarah, mudah diproduksi, dan relevan bagi audiens.',tags:['Copywriting','Storytelling','Content planning','Contoh proyek']},
-  event: {title:'Editing Video Event',category:'Multimedia / 2024',image:'assets/editing.jpg',description:'Konsep editing dokumentasi acara dengan pemilihan momen utama, penataan ritme, transisi, dan musik pendukung. Hasil akhir ditujukan untuk merangkum suasana acara secara dinamis.',tags:['Video editing','Dokumentasi','CapCut','Contoh proyek'],video:true}
+  editing: {title:'Hasil Editing Video',category:'Video Editing',video:'assets/video/editing%20video.mp4',description:'Karya editing video dalam portofolio saya, dengan fokus pada pengolahan visual, penyusunan alur, dan ritme konten.',tags:['Video editing','Portofolio video']},
+  creator: {title:'Konten Kreatif · 01',category:'Content Creator',video:'assets/video/content%20creator.mp4',description:'Karya video yang menampilkan peran saya sebagai content creator dalam produksi konten kreatif.',tags:['Content creator','Produksi konten']},
+  creatorTwo: {title:'Konten Kreatif · 02',category:'Content Creator',video:'assets/video/content%20creator%202.mp4',description:'Karya video kedua dalam portofolio content creator saya. Putar video untuk melihat hasil lengkapnya.',tags:['Content creator','Konten video']},
+  tahfiz: {title:'EL-Tahfiz',category:'Desain Grafis / Promosi Aplikasi',image:'assets/projek%20design/design-el-tahfiz.png',description:'Desain promosi aplikasi hafalan Al-Qur’an dengan palet hijau dan emas. Komposisi menggabungkan tampilan aplikasi, visual anak, informasi fitur, dan penawaran produk dalam satu materi promosi.',tags:['Desain promosi','Aplikasi edukasi','Layout & tipografi'],design:true},
+  mathIndonesia: {title:'EL Math Merdeka · Jelajah Indonesia',category:'Desain Grafis / Promosi Aplikasi',image:'assets/projek%20design/design-el-math-indonesia.png',description:'Desain promosi aplikasi belajar matematika Kurikulum Merdeka dengan tema menjelajah Indonesia. Ilustrasi petualangan dipadukan dengan tampilan aplikasi serta susunan informasi materi, permainan, dan manfaat pembelajaran.',tags:['Desain promosi','Edukasi anak','Ilustrasi & komposisi'],design:true},
+  toefl: {title:'TOEFL Tricks',category:'Desain Grafis / Promosi E-book',image:'assets/projek%20design/design-toefl-trick.png',description:'Desain promosi e-book persiapan TOEFL ITP dengan palet biru cerah. Hierarki teks menonjolkan judul, manfaat materi, mockup produk, dan ajakan bertindak agar informasi penawaran mudah dipahami.',tags:['Desain promosi','E-book','Hierarki visual'],design:true},
+  mathBerlayar: {title:'EL Math Merdeka · Belajar Sambil Berlayar',category:'Desain Grafis / Promosi Aplikasi',image:'assets/projek%20design/design-el-math-berlayar.png',description:'Desain promosi bertema pelayaran untuk memperkenalkan pengalaman belajar matematika interaktif. Visual kapal, karakter anak, dan elemen matematika mendukung informasi materi bertahap, latihan, games, dan progres belajar.',tags:['Desain promosi','Edukasi anak','Visual storytelling'],design:true},
 };
 
 const portfolioCards = [...document.querySelectorAll('.portfolio-card')];
@@ -33,22 +34,75 @@ document.querySelectorAll('[data-filter]').forEach(button => {
 });
 
 document.querySelectorAll('[data-detail]').forEach(button => {
-  button.addEventListener('click', () => {
+  button.addEventListener('click', event => {
+    if (button instanceof HTMLAnchorElement) event.preventDefault();
     const item = portfolioItems[button.dataset.detail];
     document.querySelector('#dialog-title').textContent = item.title;
     document.querySelector('.dialog-category').textContent = item.category;
     document.querySelector('.dialog-description').textContent = item.description;
     const image = document.querySelector('#dialog-image');
-    image.src = item.image;
-    image.alt = `Ilustrasi proyek ${item.title}`;
-    document.querySelector('.video-notice').hidden = !item.video;
+    const projectDialog = document.querySelector('.project-dialog');
+    image.hidden = Boolean(item.video);
+    if (item.image) {
+      image.src = item.image;
+      image.alt = `Hasil desain ${item.title}`;
+    }
+    let player = document.querySelector('.dialog-video');
+    if (!player) {
+      player = document.createElement('video');
+      player.className = 'dialog-video';
+      player.controls = true;
+      player.playsInline = true;
+      player.preload = 'metadata';
+      image.after(player);
+      player.addEventListener('error', () => {
+        const notice = document.querySelector('.video-notice');
+        notice.textContent = 'Video tidak dapat diputar di browser ini. Gunakan tautan Buka video asli untuk menontonnya.';
+        notice.hidden = false;
+      });
+    }
+    player.pause();
+    player.hidden = !item.video;
+    if (item.video) {
+      player.src = item.video;
+      player.setAttribute('aria-label', item.title);
+    } else {
+      player.removeAttribute('src');
+      player.load();
+    }
+    projectDialog.classList.toggle('design-dialog', Boolean(item.design));
+    let fullImageLink = document.querySelector('.full-image-link');
+    if (!fullImageLink) {
+      fullImageLink = document.createElement('a');
+      fullImageLink.className = 'full-image-link outline-button';
+      fullImageLink.target = '_blank';
+      fullImageLink.rel = 'noopener noreferrer';
+      fullImageLink.addEventListener('click', () => {
+        document.querySelector('.dialog-video')?.pause();
+      });
+      document.querySelector('.dialog-tags').after(fullImageLink);
+    }
+    fullImageLink.hidden = false;
+    fullImageLink.textContent = item.video ? 'Buka video asli ↗' : 'Buka gambar ukuran penuh ↗';
+    fullImageLink.href = item.video || item.image;
+    document.querySelector('.video-notice').hidden = true;
     document.querySelector('.dialog-tags').replaceChildren(...item.tags.map(tag => {
       const span = document.createElement('span');
       span.textContent = tag;
       return span;
     }));
-    document.querySelector('.project-dialog').showModal();
+    projectDialog.showModal();
+    projectDialog.scrollTop = 0;
+    if (item.video) player.play().catch(() => {});
   });
+});
+document.querySelector('.project-dialog').addEventListener('close', () => {
+  const player = document.querySelector('.dialog-video');
+  if (player) {
+    player.pause();
+    player.removeAttribute('src');
+    player.load();
+  }
 });
 
 if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
@@ -62,7 +116,7 @@ if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: re
   }, {threshold:.06});
   document.querySelectorAll('.portfolio-card, .featured-project, .projects-footer').forEach((element, index) => {
     element.classList.add('reveal');
-    element.style.setProperty('--reveal-delay', `${index < 6 ? index % 3 * 80 : 0}ms`);
+    element.style.setProperty('--reveal-delay', `${element.classList.contains('portfolio-card') ? index % 3 * 80 : 0}ms`);
     observer.observe(element);
   });
 }

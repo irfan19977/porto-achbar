@@ -58,6 +58,7 @@ document.querySelectorAll('[data-project]').forEach(button => button.addEventLis
 let closingDialog = false;
 function closeProject() {
   if (closingDialog || !dialog.open) return;
+  dialog.querySelectorAll('video').forEach(video => video.pause());
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     dialog.close();
     return;

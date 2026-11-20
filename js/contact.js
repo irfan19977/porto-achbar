@@ -1,5 +1,5 @@
 const messageForm = document.querySelector('#message-form');
-const contactEmail = 'irfanadiprasetyo27@gmail.com';
+const contactEmail = 'achbar2312@gmail.com';
 const fieldRules = [
   {id:'full-name', error:'name-error', validate:value => value.trim().length >= 2, text:'Masukkan nama lengkap, minimal 2 karakter.'},
   {id:'email', error:'email-error', validate:(value, input) => value.trim() !== '' && input.validity.valid, text:'Masukkan alamat email yang valid.'},
