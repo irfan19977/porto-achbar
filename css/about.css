@@ -11,7 +11,6 @@
 .about-hero .intro{font-size:16px;line-height:1.3;max-width:280px}
 .about-hero .availability{font-size:12px;gap:12px;margin-top:20px}
 .about-hero .portrait-wrap{left:31%;width:43%;height:86%;mask-image:linear-gradient(90deg,transparent,#000 6%,#000 95%,transparent)}
-.about-hero .portrait{filter:brightness(.68) saturate(.45) contrast(1.15)}
 .portrait-halo{position:absolute;left:35%;bottom:61px;width:33%;aspect-ratio:1;border:1px solid #a51624;border-radius:50%;background:radial-gradient(ellipse at 50% 75%,#930e1c99,#58081266 55%,transparent 75%);z-index:-2}
 .about-services{position:absolute;bottom:31px;right:3.8%;width:24%}
 .about-services article{display:grid;grid-template-columns:57px 1fr;gap:20px;align-items:center;padding:23px 0;border-bottom:1px solid #383033}

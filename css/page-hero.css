@@ -24,7 +24,6 @@
   left:31%;width:43%;height:86%;
   mask-image:linear-gradient(90deg,transparent,#000 6%,#000 95%,transparent);
 }
-.about-hero .portrait,.projects-hero .portrait{filter:brightness(.68) saturate(.45) contrast(1.15)}
 .portrait-halo,.project-halo{
   position:absolute;left:35%;bottom:61px;width:33%;aspect-ratio:1;
   border:1px solid #a51624;border-radius:50%;

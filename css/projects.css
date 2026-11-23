@@ -23,7 +23,6 @@
 .projects-hero .availability{font-size:14px;margin-top:22px;gap:12px}
 .projects-hero .play{width:33px;height:33px;font-size:25px;background:#b00e1e}
 .projects-hero .portrait-wrap{left:36%;width:36%;height:94%}
-.projects-hero .portrait{filter:brightness(.65) saturate(.4) contrast(1.1)}
 .project-halo{position:absolute;bottom:-115px;left:36%;width:34%;aspect-ratio:1;border-radius:50%;border:2px solid #9f1322;background:radial-gradient(ellipse at 50% 70%,#810c1b88,transparent 70%);z-index:-2}
 .project-stats{position:absolute;bottom:24px;right:5%;width:19%;display:grid;gap:22px}
 .project-stats>div{display:grid;grid-template-columns:62px 1fr;gap:0 20px;align-items:center}
