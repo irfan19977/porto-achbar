@@ -59,6 +59,7 @@ let closingDialog = false;
 function closeProject() {
   if (closingDialog || !dialog.open) return;
   dialog.querySelectorAll('video').forEach(video => video.pause());
+  dialog.querySelector('.dialog-embed')?.remove();
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     dialog.close();
     return;

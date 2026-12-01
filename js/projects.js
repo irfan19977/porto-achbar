@@ -1,12 +1,117 @@
-const portfolioItems = {
-  editing: {title:'Hasil Editing Video',category:'Video Editing',video:'assets/video/editing%20video.mp4',description:'Karya editing video dalam portofolio saya, dengan fokus pada pengolahan visual, penyusunan alur, dan ritme konten.',tags:['Video editing','Portofolio video']},
-  creator: {title:'Konten Kreatif · 01',category:'Content Creator',video:'assets/video/content%20creator.mp4',description:'Karya video yang menampilkan peran saya sebagai content creator dalam produksi konten kreatif.',tags:['Content creator','Produksi konten']},
-  creatorTwo: {title:'Konten Kreatif · 02',category:'Content Creator',video:'assets/video/content%20creator%202.mp4',description:'Karya video kedua dalam portofolio content creator saya. Putar video untuk melihat hasil lengkapnya.',tags:['Content creator','Konten video']},
-  tahfiz: {title:'EL-Tahfiz',category:'Desain Grafis / Promosi Aplikasi',image:'assets/projek%20design/design-el-tahfiz.png',description:'Desain promosi aplikasi hafalan Al-Qur’an dengan palet hijau dan emas. Komposisi menggabungkan tampilan aplikasi, visual anak, informasi fitur, dan penawaran produk dalam satu materi promosi.',tags:['Desain promosi','Aplikasi edukasi','Layout & tipografi'],design:true},
-  mathIndonesia: {title:'EL Math Merdeka · Jelajah Indonesia',category:'Desain Grafis / Promosi Aplikasi',image:'assets/projek%20design/design-el-math-indonesia.png',description:'Desain promosi aplikasi belajar matematika Kurikulum Merdeka dengan tema menjelajah Indonesia. Ilustrasi petualangan dipadukan dengan tampilan aplikasi serta susunan informasi materi, permainan, dan manfaat pembelajaran.',tags:['Desain promosi','Edukasi anak','Ilustrasi & komposisi'],design:true},
-  toefl: {title:'TOEFL Tricks',category:'Desain Grafis / Promosi E-book',image:'assets/projek%20design/design-toefl-trick.png',description:'Desain promosi e-book persiapan TOEFL ITP dengan palet biru cerah. Hierarki teks menonjolkan judul, manfaat materi, mockup produk, dan ajakan bertindak agar informasi penawaran mudah dipahami.',tags:['Desain promosi','E-book','Hierarki visual'],design:true},
-  mathBerlayar: {title:'EL Math Merdeka · Belajar Sambil Berlayar',category:'Desain Grafis / Promosi Aplikasi',image:'assets/projek%20design/design-el-math-berlayar.png',description:'Desain promosi bertema pelayaran untuk memperkenalkan pengalaman belajar matematika interaktif. Visual kapal, karakter anak, dan elemen matematika mendukung informasi materi bertahap, latihan, games, dan progres belajar.',tags:['Desain promosi','Edukasi anak','Visual storytelling'],design:true},
+// Escape data before placing it into card markup (including HTML attributes).
+function escapeProjectText(value) {
+  return String(value).replace(/[&<>"']/g, character => ({
+    '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;',
+  })[character]);
+}
+
+const projectCategories = {
+  video: { label: 'Video Editing', meta: 'Video Editing' },
+  design: { label: 'Desain Grafis', meta: 'Desain Promosi' },
+  content: { label: 'Content Creator', meta: 'Content Creator' },
 };
+
+function projectVideoSource(item) {
+  const link = item.youtube || item.gdrive || item.video;
+  if (!link) return null;
+  let url;
+  try { url = new URL(link); } catch {
+    return { type: item.youtube || item.gdrive ? 'invalid' : 'local', url: link };
+  }
+  const host = url.hostname.toLowerCase();
+  if (['youtube.com', 'www.youtube.com', 'm.youtube.com', 'youtube-nocookie.com', 'www.youtube-nocookie.com', 'youtu.be'].includes(host)) {
+    const parts = url.pathname.split('/').filter(Boolean);
+    const id = host === 'youtu.be' ? parts[0] : url.searchParams.get('v') || (['embed', 'shorts', 'live'].includes(parts[0]) ? parts[1] : null);
+    if (!id || !/^[\w-]{11}$/.test(id)) return { type: 'invalid', url: link };
+    return {
+      type: 'youtube',
+      url: `https://www.youtube.com/watch?v=${id}`,
+      embed: `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&playsinline=1&rel=0`,
+      thumbnail: `https://i.ytimg.com/vi/${id}/hqdefault.jpg`,
+    };
+  }
+  if (host === 'drive.google.com') {
+    const id = url.pathname.match(/\/file\/d\/([\w-]+)/)?.[1] || url.searchParams.get('id');
+    if (!id || !/^[\w-]+$/.test(id)) return { type: 'invalid', url: link };
+    const resourceKey = url.searchParams.get('resourcekey');
+    const query = resourceKey ? `?resourcekey=${encodeURIComponent(resourceKey)}` : '';
+    return {
+      type: 'drive',
+      url: `https://drive.google.com/file/d/${id}/view${query}`,
+      embed: `https://drive.google.com/file/d/${id}/preview${query}`,
+    };
+  }
+  return { type: item.youtube || item.gdrive ? 'invalid' : 'local', url: link };
+}
+
+function isProjectVideo(item) {
+  return Boolean(item.youtube || item.gdrive || item.video);
+}
+
+function projectMedia(item) {
+  const source = projectVideoSource(item);
+  if (source && source.type !== 'local') {
+    const thumbnail = item.thumbnail || source.thumbnail;
+    return thumbnail
+      ? `<img src="${escapeProjectText(thumbnail)}" alt="${escapeProjectText(item.alt || item.title)}" width="480" height="360" loading="lazy">`
+      : '<span class="video-placeholder" aria-hidden="true"><img src="assets/film-slate.svg" alt=""></span>';
+  }
+  return source
+    ? `<video src="${escapeProjectText(item.video)}#t=0.1" muted playsinline preload="metadata" aria-hidden="true" tabindex="-1"></video>`
+    : `<img src="${escapeProjectText(item.image)}" alt="${escapeProjectText(item.alt || item.title)}" width="1080" height="1080" loading="lazy">`;
+}
+
+function renderPortfolioCard(key, item) {
+  const category = projectCategories[item.filter];
+  const detail = `data-detail="${escapeProjectText(key)}"`;
+  return `<article class="portfolio-card${item.filter === 'design' ? ' design-card' : ''}" data-category="${escapeProjectText(item.filter)}" data-key="${escapeProjectText(key)}">
+    <button type="button" class="portfolio-image${isProjectVideo(item) ? ' video-thumbnail' : ''}" ${detail} aria-label="${isProjectVideo(item) ? 'Putar' : 'Lihat'} ${escapeProjectText(item.title)}">
+      ${projectMedia(item)}<span class="category-badge">${category.label}</span>
+      ${isProjectVideo(item) ? '<span class="video-play" aria-hidden="true"><img src="assets/play.svg" alt=""></span>' : ''}
+    </button>
+    <div class="portfolio-body"><h2>${escapeProjectText(item.cardTitle || item.title)}</h2><p>${escapeProjectText(item.summary || item.description)}</p>
+      <div class="portfolio-meta"><span>${category.meta}</span><button type="button" ${detail}>${isProjectVideo(item) ? 'Tonton Video' : 'Lihat Detail'} <img src="assets/arrow-right.svg" alt=""></button></div>
+    </div>
+  </article>`;
+}
+
+function renderHomeProject(key, item, index) {
+  const category = projectCategories[item.filter];
+  return `<a class="project" href="projects.html" data-detail="${escapeProjectText(key)}" aria-label="Lihat ${escapeProjectText(item.title)}">
+    <span class="project-image ${isProjectVideo(item) ? 'video-preview' : 'design-preview'}">${projectMedia(item)}<span class="category-badge">${category.label}</span>
+      ${isProjectVideo(item) ? '<span class="video-play" aria-hidden="true"><img src="assets/play.svg" alt=""></span>' : ''}
+    </span>
+    <span class="project-caption"><span class="project-number">${String(index + 1).padStart(2, '0')}</span><span class="project-name"><strong>${escapeProjectText(item.home.title || item.title)}</strong><small>${escapeProjectText(item.home.subtitle || item.category)}</small></span><img class="icon" src="assets/arrow-right.svg" alt=""></span>
+  </a>`;
+}
+
+const projectEntries = Object.entries(portfolioItems);
+const portfolioGrid = document.querySelector('[data-projects-grid]');
+if (portfolioGrid) {
+  portfolioGrid.innerHTML = projectEntries.map(([key, item]) => renderPortfolioCard(key, item)).join('');
+  document.querySelector('.filter-status').textContent = `Menampilkan ${projectEntries.length} proyek`;
+}
+const homeProjects = document.querySelector('[data-home-projects]');
+if (homeProjects) {
+  homeProjects.innerHTML = projectEntries.filter(([, item]) => item.home)
+    .sort((a, b) => a[1].home.order - b[1].home.order)
+    .map(([key, item], index) => renderHomeProject(key, item, index)).join('');
+}
+const featuredProject = document.querySelector('[data-featured-project]');
+if (featuredProject) {
+  const featured = projectEntries.find(([, item]) => item.featured);
+  if (featured) {
+    featuredProject.hidden = false;
+    const [key, item] = featured;
+    const detail = `data-detail="${escapeProjectText(key)}"`;
+    featuredProject.innerHTML = `<div class="featured-copy"><span class="category-badge">Proyek Unggulan</span><h2 id="featured-title">${escapeProjectText(item.title)}</h2><p>${escapeProjectText(item.featured.description || item.description)}</p>
+      <ul>${(item.featured.highlights || []).map(text => `<li><img src="assets/check-circle.svg" alt="">${escapeProjectText(text)}</li>`).join('')}</ul>
+      <div class="featured-actions"><button type="button" class="hire-button" ${detail}><img class="icon" src="assets/${isProjectVideo(item) ? 'play' : 'arrow-right'}.svg" alt="">${isProjectVideo(item) ? 'Tonton Video' : 'Lihat Detail'}</button><button type="button" class="outline-button" ${detail}>Lihat Detail <img class="icon" src="assets/arrow-right.svg" alt=""></button></div></div>
+      <button type="button" class="featured-image${isProjectVideo(item) ? ' featured-video' : ''}" ${detail} aria-label="Lihat ${escapeProjectText(item.title)}">${projectMedia(item)}${isProjectVideo(item) ? '<span class="featured-play" aria-hidden="true"><img src="assets/play.svg" alt=""></span>' : ''}</button>`;
+  } else {
+    featuredProject.hidden = true;
+  }
+}
 
 const portfolioCards = [...document.querySelectorAll('.portfolio-card')];
 document.querySelectorAll('[data-filter]').forEach(button => {
@@ -37,15 +142,16 @@ document.querySelectorAll('[data-detail]').forEach(button => {
   button.addEventListener('click', event => {
     if (button instanceof HTMLAnchorElement) event.preventDefault();
     const item = portfolioItems[button.dataset.detail];
+    const source = projectVideoSource(item);
     document.querySelector('#dialog-title').textContent = item.title;
     document.querySelector('.dialog-category').textContent = item.category;
     document.querySelector('.dialog-description').textContent = item.description;
     const image = document.querySelector('#dialog-image');
     const projectDialog = document.querySelector('.project-dialog');
-    image.hidden = Boolean(item.video);
+    image.hidden = Boolean(source);
     if (item.image) {
       image.src = item.image;
-      image.alt = `Hasil desain ${item.title}`;
+      image.alt = item.alt || item.title;
     }
     let player = document.querySelector('.dialog-video');
     if (!player) {
@@ -56,21 +162,34 @@ document.querySelectorAll('[data-detail]').forEach(button => {
       player.preload = 'metadata';
       image.after(player);
       player.addEventListener('error', () => {
+        if (player.hidden || !player.getAttribute('src')) return;
         const notice = document.querySelector('.video-notice');
         notice.textContent = 'Video tidak dapat diputar di browser ini. Gunakan tautan Buka video asli untuk menontonnya.';
         notice.hidden = false;
       });
     }
     player.pause();
-    player.hidden = !item.video;
-    if (item.video) {
-      player.src = item.video;
+    player.hidden = source?.type !== 'local';
+    if (source?.type === 'local') {
+      player.src = source.url;
       player.setAttribute('aria-label', item.title);
     } else {
       player.removeAttribute('src');
       player.load();
     }
-    projectDialog.classList.toggle('design-dialog', Boolean(item.design));
+    // Recreate the embed only when a visitor opens a project. Removing it stops playback.
+    document.querySelector('.dialog-embed')?.remove();
+    if (source?.embed) {
+      const embed = document.createElement('iframe');
+      embed.className = 'dialog-embed';
+      embed.title = `Video ${item.title}`;
+      embed.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      embed.allowFullscreen = true;
+      embed.referrerPolicy = 'strict-origin-when-cross-origin';
+      embed.src = source.embed;
+      image.after(embed);
+    }
+    projectDialog.classList.toggle('design-dialog', item.filter === 'design');
     let fullImageLink = document.querySelector('.full-image-link');
     if (!fullImageLink) {
       fullImageLink = document.createElement('a');
@@ -79,13 +198,18 @@ document.querySelectorAll('[data-detail]').forEach(button => {
       fullImageLink.rel = 'noopener noreferrer';
       fullImageLink.addEventListener('click', () => {
         document.querySelector('.dialog-video')?.pause();
+        document.querySelector('.dialog-embed')?.remove();
       });
       document.querySelector('.dialog-tags').after(fullImageLink);
     }
     fullImageLink.hidden = false;
-    fullImageLink.textContent = item.video ? 'Buka video asli ↗' : 'Buka gambar ukuran penuh ↗';
-    fullImageLink.href = item.video || item.image;
-    document.querySelector('.video-notice').hidden = true;
+    fullImageLink.textContent = source ? 'Buka video asli ↗' : 'Buka gambar ukuran penuh ↗';
+    const originalUrl = source?.url || item.image;
+    fullImageLink.hidden = !originalUrl || /^(?:javascript|data):/i.test(originalUrl);
+    if (!fullImageLink.hidden) fullImageLink.href = originalUrl;
+    const notice = document.querySelector('.video-notice');
+    notice.hidden = source?.type !== 'invalid';
+    if (!notice.hidden) notice.textContent = 'Link video belum valid. Periksa link YouTube atau Google Drive di data proyek.';
     document.querySelector('.dialog-tags').replaceChildren(...item.tags.map(tag => {
       const span = document.createElement('span');
       span.textContent = tag;
@@ -93,10 +217,11 @@ document.querySelectorAll('[data-detail]').forEach(button => {
     }));
     projectDialog.showModal();
     projectDialog.scrollTop = 0;
-    if (item.video) player.play().catch(() => {});
+    if (source?.type === 'local') player.play().catch(() => {});
   });
 });
 document.querySelector('.project-dialog').addEventListener('close', () => {
+  document.querySelector('.dialog-embed')?.remove();
   const player = document.querySelector('.dialog-video');
   if (player) {
     player.pause();

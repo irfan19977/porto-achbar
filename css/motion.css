@@ -1,6 +1,23 @@
 /* Native scroll choreography. Layers: page content 0, header 3, progress 4. */
+.hero .hero-backdrop { background: none; }
+.portfolio-lettering {
+  display: inline-block;
+  background: linear-gradient(180deg, #bb0917 3%, #a10814 32%, #650910 67%, #230609 100%);
+  background-clip: text;
+  color: transparent;
+}
+
 @media (prefers-reduced-motion: no-preference) {
   html.motion-ready { --motion-ease: cubic-bezier(.16, 1, .3, 1); }
+
+  /* Keep the entry and scroll motion on separate layers to prevent conflicts. */
+  .hero .hero-backdrop {
+    animation: portfolio-rise 900ms cubic-bezier(.2, .7, .25, 1) backwards;
+  }
+  @keyframes portfolio-rise {
+    from { translate: 0 22px; scale: .98; opacity: 0; }
+    to { translate: 0 0; scale: 1; opacity: 1; }
+  }
 
   .scroll-progress {
     position: fixed;
@@ -55,11 +72,14 @@
       animation-timeline: --hero-exit;
       animation-range: exit 0% exit 100%;
     }
-    .hero .hero-backdrop {
-      /* Individual translate preserves the existing oversized text scale. */
-      animation: title-depth linear both;
-      animation-timeline: --hero-exit;
-      animation-range: exit 0% exit 100%;
+    .hero .portfolio-lettering {
+      animation: portfolio-drift linear both;
+      animation-timeline: scroll(root block);
+      animation-range: 0px 460px;
+    }
+    @keyframes portfolio-drift {
+      from { transform: translateY(0); opacity: 1; }
+      to { transform: translateY(-24px); opacity: .65; }
     }
     .portrait-halo, .project-halo {
       animation: halo-depth linear both;
@@ -68,7 +88,6 @@
     }
     @keyframes reading-progress { to { transform: scaleX(1); } }
     @keyframes portrait-depth { from { translate: 0 0; } to { translate: 0 65px; } }
-    @keyframes title-depth { from { translate: 0 0; opacity: 1; } to { translate: 0 110px; opacity: .35; } }
     @keyframes halo-depth { from { translate: 0 0; } to { translate: 0 40px; } }
   }
 
@@ -76,7 +95,6 @@
     .motion-ready .reveal { transform: perspective(1000px) translate3d(0, 25px, 0) rotateX(3deg); }
     .motion-ready .depth-card { rotate: none; }
     @keyframes portrait-depth { from { translate: 0 0; } to { translate: 0 20px; } }
-    @keyframes title-depth { from { translate: 0 0; opacity: 1; } to { translate: 0 35px; opacity: .55; } }
     @keyframes halo-depth { from { translate: 0 0; } to { translate: 0 15px; } }
   }
 }
